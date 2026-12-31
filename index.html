@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f2ec" />
+  <title>2027 Wish Garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">A LITTLE PLACE FOR BIG WISHES</div>
+      <div class="sparkle">✦</div>
+      <h1>2027 Wish Garden</h1>
+      <p class="subtitle">마음속에 간직한 소원을 이곳에 심어 보세요.</p>
+      <p class="intro">서로의 소원이 모여 하나의 정원이 됩니다.</p>
+    </header>
+
+    <section id="gate" class="panel gate">
+      <div class="flower">🌷</div>
+      <h2>우리의 소원 정원에 오신 걸 환영해요</h2>
+      <p>함께 나누기로 한 비밀번호를 입력해 주세요.</p>
+      <form id="gateForm">
+        <input id="password" type="password" placeholder="공통 비밀번호" autocomplete="off" required />
+        <button type="submit">정원 입장하기</button>
+      </form>
+      <p id="gateError" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="garden" hidden>
+      <section class="panel write-panel">
+        <div class="section-kicker">PLANT A WISH</div>
+        <h2>새로운 소원 심기 <span>✿</span></h2>
+        <form id="wishForm">
+          <label for="name">이름 또는 별명</label>
+          <input id="name" maxlength="40" placeholder="예: 별빛" required />
+          <label for="wish">나의 소원</label>
+          <textarea id="wish" maxlength="500" rows="3" placeholder="2027년에 이루고 싶은 소원을 적어 주세요." required></textarea>
+          <button type="submit">소원 심기 ✨</button>
+          <p id="formMessage" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="garden-heading">
+        <div>
+          <div class="section-kicker">OUR LITTLE UNIVERSE</div>
+          <h2>우리의 소원들</h2>
+        </div>
+        <button id="refresh" class="refresh" type="button" aria-label="새로고침">↻ 새로고침</button>
+      </section>
+      <div id="wishList" class="wish-grid" aria-live="polite"></div>
+      <p id="empty" class="empty" hidden>아직 심어진 소원이 없어요. 첫 번째 소원을 남겨 주세요 🌱</p>
+      <p class="footnote">작은 소원도 소중히, 서로의 바람을 따뜻하게 응원해요.</p>
+    </section>
+    <footer>MADE WITH ♡ FOR A BRIGHT NEW YEAR</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
